@@ -1,23 +1,23 @@
-# 🥇 Gold Commodity Price Prediction — ML Forecasting Dashboard
+# 🥇 Gold Price Forecasting & Analytics Dashboard
 
 <p align="center">
   <strong>A Machine Learning-powered web application for historical gold price analysis and one-month-ahead forecasting.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python 3.11">
-  <img src="https://img.shields.io/badge/Flask-Web%20App-black?logo=flask" alt="Flask">
-  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange" alt="Machine Learning">
-  <img src="https://img.shields.io/badge/Status-Development-yellow" alt="Development">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python 3.11"></a>
+  <a href="https://flask.palletsprojects.com/"><img src="https://img.shields.io/badge/Flask-Web%20App-black?logo=flask" alt="Flask"></a>
+  <a href="https://scikit-learn.org/"><img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange" alt="Scikit-learn"></a>
+  <a href="https://github.com/Kunal-web3/Gold-Commodity-Price-Prediction-ML"><img src="https://img.shields.io/badge/Status-Development-yellow" alt="Development"></a>
 </p>
 
 ---
 
 ## 📌 Overview
 
-**Gold Commodity Price Prediction** is a Python-based machine learning project that analyzes historical monthly gold prices and generates next-month forecast estimates through an interactive Flask dashboard.
+**Gold Price Forecasting & Analytics Dashboard** is a Python-based machine learning project that analyzes historical monthly gold prices and generates next-month forecast estimates through an interactive Flask dashboard.
 
-Users can upload their own historical gold-price CSV files, validate the data, visualize price movements and compare forecasting estimates.
+Users can upload their own historical gold-price CSV files, validate the data, visualize price movements, compare forecasting estimates and download forecast results.
 
 The project combines data preprocessing, exploratory data analysis (EDA), feature engineering, time-series validation, machine learning model comparison and web application development.
 
@@ -30,7 +30,8 @@ The project combines data preprocessing, exploratory data analysis (EDA), featur
 - 🤖 **Multiple ML Models:** Compare seven regression algorithms.
 - 📈 **Forecast Visualization:** Display historical prices and next-month forecast estimates.
 - 🔍 **Model Evaluation:** Evaluate models using MAE, RMSE, MAPE and R².
-- ⬇️ **Sample CSV:** Download a sample dataset to understand the required upload format.
+- 📥 **Forecast CSV Download:** Download generated forecast estimates as a CSV file.
+- 📄 **Sample CSV:** Download a sample dataset to understand the required upload format.
 - 📱 **Responsive Dashboard:** Dark-themed, gold-accented interface for desktop and mobile.
 
 ## 🛠️ Technology Stack
@@ -56,8 +57,7 @@ The project focuses on predicting the next month's gold price using historical m
 The following features are generated:
 
 - Historical price lags: 1, 2, 3, 6 and 12 months.
-- Monthly percentage returns.
-- Three-month and six-month return features.
+- Monthly percentage returns: 1-month and 3-month.
 - Rolling averages over 3, 6 and 12 months.
 - Rolling standard deviations over 3 and 6 months.
 - Cyclical monthly seasonality using sine and cosine transformations.
@@ -92,7 +92,7 @@ ElasticNet achieved the lowest mean validation MAE among the seven models.
 
 ### 🏆 Held-Out Test Evaluation
 
-The selected ElasticNet model was evaluated against a simple persistence baseline on an untouched chronological test period.
+The ElasticNet model was evaluated against a simple persistence baseline on an untouched chronological test period.
 
 | Metric | Persistence Baseline | ElasticNet |
 |---|---:|---:|
@@ -120,7 +120,8 @@ This transparent comparison helps avoid overstating model performance.
    - ElasticNet estimate.
    - Historical price chart and forecast estimates.
    - Recent historical observations.
-7. Review the historical model evaluation metrics.
+   - Historical model evaluation metrics.
+7. Download the forecast estimates as a CSV file.
 
 **Note:** Uploaded CSV files are used for prediction and analysis. They do not automatically retrain the saved machine learning model.
 
@@ -134,6 +135,15 @@ Date,Gold_USD_per_troy_oz
 2025-02-01,2750
 2025-03-01,2800
 2025-04-01,2850
+2025-05-01,2900
+2025-06-01,2950
+2025-07-01,3000
+2025-08-01,3050
+2025-09-01,3100
+2025-10-01,3150
+2025-11-01,3200
+2025-12-01,3250
+2026-01-01,3300
 ```
 
 ### Upload Requirements
@@ -192,7 +202,7 @@ Gold-Commodity-Price-Prediction-ML/
     └── style.css
 ```
 
-*Note: Raw and processed datasets and generated reports are excluded from the public Git repository. Refer to DATA_SOURCE.md for dataset information.*
+*Note: Raw and processed datasets and generated reports are excluded from the public Git repository. Refer to [DATA_SOURCE.md](DATA_SOURCE.md) for dataset information.*
 
 ## 🚀 Installation & Setup
 
@@ -238,13 +248,11 @@ python app.py
 
 Open the application in your browser:
 
-```text
-http://127.0.0.1:5000
-```
+**http://127.0.0.1:5000**
 
 ## 📊 Dataset & Attribution
 
-**Dataset Source:** World Bank Commodity Price Data (The Pink Sheet).
+**Dataset Source:** [World Bank Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets).
 
 The project uses the monthly Gold price series, measured in USD per troy ounce.
 
@@ -259,8 +267,6 @@ The source workbook lists multiple data providers. Please consult [DATA_SOURCE.m
 
 The raw source workbook and derived data files are not included in this repository. Obtain the dataset from its official source and comply with the applicable licensing and third-party data conditions before redistribution.
 
-**Official source:** [World Bank Commodity Markets](https://www.worldbank.org/en/research/commodity-markets)
-
 ## ⚠️ Limitations
 
 - The project uses monthly historical observations rather than a live market feed.
@@ -274,7 +280,6 @@ The raw source workbook and derived data files are not included in this reposito
 - [ ] Live commodity price data integration.
 - [ ] More advanced time-series forecasting approaches.
 - [ ] Improved model tuning and walk-forward evaluation.
-- [ ] Downloadable forecast reports.
 - [ ] Automated data refresh pipeline.
 - [ ] Cloud deployment and public access.
 
@@ -283,7 +288,7 @@ The raw source workbook and derived data files are not included in this reposito
 **Kunal Jadhav**
 
 - GitHub: [Kunal-web3](https://github.com/Kunal-web3)
-- Project: [Gold Commodity Price Prediction ML](https://github.com/Kunal-web3/Gold-Commodity-Price-Prediction-ML)
+- Project Repository: [Gold Commodity Price Prediction — ML](https://github.com/Kunal-web3/Gold-Commodity-Price-Prediction-ML)
 
 ---
 

@@ -183,6 +183,18 @@
                         <span class="metric-foot">One month ahead</span>
                     </article>
                 </div>
+		
+		<!-- Download Forecast CSV -->
+                <div class="upload-actions">
+                    <a
+                        class="primary-button"
+                        href="data:text/csv;base64,{{ result.download_csv }}"
+                        download="gold-price-forecast-{{ result.download_filename }}.csv"
+                    >
+                        <span>Download forecast CSV</span>
+                        <span class="button-arrow">↓</span>
+                    </a>
+                </div>
 
                 <div class="chart-card">
                     <div class="card-heading">

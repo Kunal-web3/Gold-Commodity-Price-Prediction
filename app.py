@@ -213,6 +213,21 @@ def index():
                 forecast_date
             )
 
+            # Prepare downloadable forecast CSV.
+            download_data = pd.DataFrame([{
+                "Uploaded_Records": len(history),
+                "Latest_Observed_Date": history["Date"].iloc[-1].strftime("%Y-%m-%d"),
+                "Forecast_Date": forecast_date.strftime("%Y-%m-%d"),
+                "Latest_Gold_Price_USD_per_troy_oz": baseline_prediction,
+                "Persistence_Forecast_USD_per_troy_oz": baseline_prediction,
+                "ElasticNet_Estimate_USD_per_troy_oz": elasticnet_prediction,
+                "Note": "Statistical estimates, not guaranteed market prices."
+            }])
+
+            download_csv = base64.b64encode(
+                download_data.to_csv(index=False).encode("utf-8")
+            ).decode("ascii")
+
             result = {
                 "filename": uploaded_file.filename,
                 "records": len(history),
@@ -223,6 +238,8 @@ def index():
                 "baseline_prediction": baseline_prediction,
                 "elasticnet_prediction": elasticnet_prediction,
                 "chart": chart,
+                "download_csv": download_csv,
+                "download_filename": forecast_date.strftime("%Y-%m"),
                 "recent_records": history.tail(8).iloc[::-1].to_dict(
                     orient="records"
                 )
