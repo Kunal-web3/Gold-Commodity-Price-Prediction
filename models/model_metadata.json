@@ -1,0 +1,45 @@
+{
+    "model_name": "ElasticNet",
+    "role": "Secondary ML comparison model",
+    "forecast_horizon": "One month ahead",
+    "target": "Target_Next_Month_Gold_Price",
+    "price_unit": "USD per troy ounce",
+    "feature_columns": [
+        "Price_Current",
+        "Price_Lag_1",
+        "Price_Lag_2",
+        "Price_Lag_3",
+        "Price_Lag_6",
+        "Price_Lag_12",
+        "Return_1M",
+        "Return_3M",
+        "Rolling_Mean_3M",
+        "Rolling_Mean_6M",
+        "Rolling_Mean_12M",
+        "Rolling_Std_3M",
+        "Rolling_Std_6M",
+        "Month_Sin",
+        "Month_Cos"
+    ],
+    "training_records": 790,
+    "training_start": "1961-01-01",
+    "training_end": "2026-10-01",
+    "test_evaluation": [
+        {
+            "Model": "Persistence Baseline",
+            "MAE": 60.08860759493671,
+            "RMSE": 96.91540092631749,
+            "MAPE_Percent": 2.7730020575308947,
+            "R2": 0.989314212457139
+        },
+        {
+            "Model": "ElasticNet",
+            "MAE": 63.33724674225178,
+            "RMSE": 100.3779204017756,
+            "MAPE_Percent": 2.890076940775459,
+            "R2": 0.9885370254159243
+        }
+    ],
+    "primary_forecast_method": "Persistence Baseline",
+    "note": "ElasticNet did not outperform the persistence baseline on the held-out test set."
+}

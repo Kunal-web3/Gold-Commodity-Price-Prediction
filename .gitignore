@@ -1,0 +1,33 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.log
+
+# Testing and notebooks
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+instance/
+
+# Generated user downloads
+reports/downloads/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Source datasets and derived data
+data/raw/
+data/processed/
+
+# Generated reports and predictions
+reports/

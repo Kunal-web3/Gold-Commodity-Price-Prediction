@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Historical gold price analysis and one-month forecasting dashboard.">
+    <title>Aurum | Gold Price Intelligence</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+</head>
+
+<body>
+    <div class="page-shell">
+
+        <nav class="navbar">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">A</span>
+                <span>AURUM<span class="brand-dot">.</span></span>
+            </a>
+
+            <div class="nav-right">
+                <span class="live-indicator"></span>
+                <span>MARKET ANALYTICS</span>
+                <span class="nav-divider"></span>
+                <span class="nav-period">MONTHLY DATA</span>
+            </div>
+        </nav>
+
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">COMMODITY INTELLIGENCE PLATFORM</p>
+                    <h1>Gold Price <span>Forecasting.</span></h1>
+                    <p class="hero-description">
+                        Explore historical gold prices, upload your own monthly
+                        dataset, and generate next-month forecast estimates
+                        using machine learning.
+                    </p>
+                    <div class="hero-tags">
+                        <span>WORLD BANK DATA</span>
+                        <span>TIME SERIES</span>
+                        <span>MACHINE LEARNING</span>
+                    </div>
+                </div>
+
+                <div class="hero-symbol" aria-hidden="true">
+                    <div class="gold-orbit orbit-one"></div>
+                    <div class="gold-orbit orbit-two"></div>
+                    <div class="gold-core">Au</div>
+                </div>
+            </section>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <section class="flash-area" aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">
+                                <span class="flash-icon">
+                                    {% if category == 'error' %}!
+                                    {% else %}i{% endif %}
+                                </span>
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+            {% endwith %}
+
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow">DATA INPUT</p>
+                    <h2>Upload your dataset</h2>
+                </div>
+                <span class="section-number">01 / DATA SOURCE</span>
+            </section>
+
+            <section class="upload-card">
+                <div class="upload-intro">
+                    <div class="upload-icon">↥</div>
+                    <div>
+                        <h3>Import historical gold prices</h3>
+                        <p>
+                            Upload a CSV containing monthly Gold price
+                            observations. The system validates the dataset
+                            before generating forecasts.
+                        </p>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('index') }}"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      id="upload-form">
+
+                    <label class="drop-zone" for="csv-file" id="drop-zone">
+                        <span class="upload-cloud">↑</span>
+                        <strong id="file-title">Choose a CSV file</strong>
+                        <span id="file-description">
+                            Click here or drag and drop your file
+                        </span>
+                        <span class="file-format">CSV FILE · MAXIMUM 5 MB</span>
+                        <input
+                            type="file"
+                            id="csv-file"
+                            name="file"
+                            accept=".csv,text/csv"
+                            required
+                        >
+                    </label>
+
+                    <div class="upload-actions">
+                        <a class="sample-link" href="{{ url_for('sample_csv') }}">
+                            <span>↓</span> Download sample CSV
+                        </a>
+
+                        <button class="primary-button" type="submit" id="submit-button">
+                            <span>Generate forecast</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="format-note">
+                    <span class="note-icon">i</span>
+                    <span>
+                        Required columns:
+                        <code>Date</code> and
+                        <code>Gold_USD_per_troy_oz</code>.
+                        Minimum 13 consecutive monthly observations.
+                    </span>
+                </div>
+            </section>
+
+            {% if result %}
+            <section class="results-section" id="results">
+                <div class="section-heading result-heading">
+                    <div>
+                        <p class="eyebrow">ANALYSIS COMPLETE</p>
+                        <h2>Forecast results</h2>
+                        <p class="result-subtitle">
+                            File: {{ result.filename }} ·
+                            {{ result.records }} monthly records ·
+                            {{ result.start_date }} to {{ result.end_date }}
+                        </p>
+                    </div>
+                    <span class="success-label">
+                        <span class="success-dot"></span>
+                        PROCESSED
+                    </span>
+                </div>
+
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <span class="metric-label">LATEST GOLD PRICE</span>
+                        <strong class="metric-value">
+                            ${{ "{:,.2f}".format(result.latest_price) }}
+                        </strong>
+                        <span class="metric-foot">USD / troy ounce</span>
+                    </article>
+
+                    <article class="metric-card featured">
+                        <span class="metric-label">PERSISTENCE FORECAST</span>
+                        <strong class="metric-value gold-text">
+                            ${{ "{:,.2f}".format(result.baseline_prediction) }}
+                        </strong>
+                        <span class="metric-foot">
+                            {{ result.forecast_date }} · Primary benchmark
+                        </span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">ELASTICNET ESTIMATE</span>
+                        <strong class="metric-value">
+                            ${{ "{:,.2f}".format(result.elasticnet_prediction) }}
+                        </strong>
+                        <span class="metric-foot">Secondary ML comparison</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">FORECAST PERIOD</span>
+                        <strong class="metric-value period-value">
+                            {{ result.forecast_date }}
+                        </strong>
+                        <span class="metric-foot">One month ahead</span>
+                    </article>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-heading">
+                        <div>
+                            <p class="eyebrow">PRICE MOVEMENT</p>
+                            <h3>Historical trend & forecast</h3>
+                        </div>
+                        <span class="chart-unit">USD / TROY OUNCE</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <img
+                            src="data:image/png;base64,{{ result.chart }}"
+                            alt="Historical gold price chart with persistence and ElasticNet forecasts"
+                        >
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="card-heading">
+                        <div>
+                            <p class="eyebrow">LATEST OBSERVATIONS</p>
+                            <h3>Recent gold price records</h3>
+                        </div>
+                        <span class="chart-unit">LATEST 8 MONTHS</span>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>MONTH</th>
+                                    <th>GOLD PRICE</th>
+                                    <th>UNIT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in result.recent_records %}
+                                <tr>
+                                    <td>{{ record.Date.strftime('%b %Y') }}</td>
+                                    <td class="table-price">
+                                        ${{ "{:,.2f}".format(record.Gold_USD_per_troy_oz) }}
+                                    </td>
+                                    <td>USD / troy oz</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+
+            {% if metrics %}
+            <section class="evaluation-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MODEL VALIDATION</p>
+                        <h2>Historical test performance</h2>
+                    </div>
+                    <span class="section-number">02 / MODEL METRICS</span>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>MODEL</th>
+                                    <th>MAE</th>
+                                    <th>RMSE</th>
+                                    <th>MAPE</th>
+                                    <th>R²</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in metrics %}
+                                <tr>
+                                    <td class="model-name">{{ item.Model }}</td>
+                                    <td>${{ "{:,.2f}".format(item.MAE) }}</td>
+                                    <td>${{ "{:,.2f}".format(item.RMSE) }}</td>
+                                    <td>{{ "{:.2f}".format(item.MAPE_Percent) }}%</td>
+                                    <td>{{ "{:.4f}".format(item.R2) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="metric-disclaimer">
+                        These metrics are from the project's historical held-out
+                        test period. They are not recalculated for each uploaded CSV.
+                    </p>
+                </div>
+            </section>
+            {% endif %}
+
+            <section class="method-note">
+                <span class="method-icon">Au</span>
+                <div>
+                    <strong>Forecasting methodology</strong>
+                    <p>
+                        The persistence estimate carries forward the latest
+                        observed price. ElasticNet is a secondary machine-learning
+                        comparison. Uploaded CSV files do not retrain either model.
+                        Forecasts are statistical estimates, not guaranteed market prices.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <a class="brand footer-brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">A</span>
+                <span>AURUM<span class="brand-dot">.</span></span>
+            </a>
+            <span>GOLD PRICE INTELLIGENCE · MACHINE LEARNING PROJECT</span>
+            <span>BUILT FOR ANALYSIS</span>
+        </footer>
+    </div>
+
+    <script>
+        const input = document.getElementById("csv-file");
+        const dropZone = document.getElementById("drop-zone");
+        const fileTitle = document.getElementById("file-title");
+        const fileDescription = document.getElementById("file-description");
+        const form = document.getElementById("upload-form");
+        const submitButton = document.getElementById("submit-button");
+
+        function displayFile(file) {
+            if (!file) return;
+
+            fileTitle.textContent = file.name;
+            fileDescription.textContent =
+                (file.size / 1024).toFixed(1) + " KB selected";
+        }
+
+        input.addEventListener("change", function () {
+            displayFile(this.files[0]);
+        });
+
+        ["dragenter", "dragover"].forEach(eventName => {
+            dropZone.addEventListener(eventName, event => {
+                event.preventDefault();
+                dropZone.classList.add("dragging");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(eventName => {
+            dropZone.addEventListener(eventName, event => {
+                event.preventDefault();
+                dropZone.classList.remove("dragging");
+            });
+        });
+
+        dropZone.addEventListener("drop", event => {
+            const files = event.dataTransfer.files;
+            if (files.length) {
+                input.files = files;
+                displayFile(files[0]);
+            }
+        });
+
+        form.addEventListener("submit", function () {
+            if (!input.files.length) return;
+
+            submitButton.disabled = true;
+            submitButton.querySelector("span:first-child").textContent =
+                "Processing CSV...";
+        });
+	
+	// Automatically scroll to results after successful CSV processing.
+// Automatically scroll to forecast results.
+const resultsSection = document.getElementById("results");
+
+if (resultsSection) {
+    setTimeout(() => {
+        resultsSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }, 400);
+}
+
+// Premium success popup with auto-dismiss.
+const successToast = document.getElementById("success-toast");
+const closeToast = document.getElementById("toast-close");
+
+if (successToast) {
+    const dismissToast = () => {
+        successToast.classList.add("toast-hide");
+
+        setTimeout(() => {
+            successToast.remove();
+        }, 350);
+    };
+
+    closeToast.addEventListener("click", dismissToast);
+
+    setTimeout(dismissToast, 5000);
+}    </script>
+</body>
+</html>
