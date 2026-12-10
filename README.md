@@ -288,7 +288,7 @@ The raw source workbook and derived data files are not included in this reposito
 **Kunal Jadhav**
 
 - GitHub: [Kunal-web3](https://github.com/Kunal-web3)
-- Project Repository: [Gold Commodity Price Prediction — ML](https://github.com/Kunal-web3/Gold-Commodity-Price-Prediction-ML)
+- Project Repository: [Gold Price Forecasting & Analytics Dashboard](https://github.com/Kunal-web3/Gold-Price-Forecasting-Analytics-Dashboard)
 
 ---
 
