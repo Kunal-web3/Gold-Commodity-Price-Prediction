@@ -34,6 +34,16 @@ The project combines data preprocessing, exploratory data analysis (EDA), featur
 - 📄 **Sample CSV:** Download a sample dataset to understand the required upload format.
 - 📱 **Responsive Dashboard:** Dark-themed, gold-accented interface for desktop and mobile.
 
+## Project Screenshots
+
+### Gold Price Forecasting Dashboard
+
+![Gold Price Forecasting Dashboard](screenshots/Dashboard.png)
+
+### Gold Price Analytics Dashboard
+
+![Gold Price Analytics Dashboard](screenshots/D2.png)
+
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
